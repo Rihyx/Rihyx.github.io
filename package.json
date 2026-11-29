@@ -1,0 +1,30 @@
+{
+	"name": "richard-kenigs",
+	"type": "module",
+	"version": "0.0.1",
+	"engines": {
+		"node": ">=24.8.0"
+	},
+	"packageManager": "pnpm@11.18.0",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"astro": "astro",
+		"typecheck": "tsc --noEmit",
+		"check": "biome check .",
+		"format": "biome format --write ."
+	},
+	"dependencies": {
+		"sharp": "^0.35.5",
+		"tailwindcss": "^4.3.5"
+	},
+	"devDependencies": {
+		"@astrojs/sitemap": "^3.7.6",
+		"@biomejs/biome": "^2.6.8",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/node": "^26.6.6",
+		"astro": "^7.4.13",
+		"typescript": "^7.0.2"
+	}
+}

@@ -1,0 +1,14 @@
+# Richard Kenigs
+
+> Online resume for Richard Kenigs, Senior Full-Stack Engineer (Node.js, TypeScript, React, Next.js, AWS, Web3). Senior engineer at OpsLayer, leading DataHaven. Previously E-FARM, Qwist, and Hermes BorderGuru in Hamburg.
+
+The site is a single page. The HTML page is the source of truth for biographical and professional details.
+
+## Pages
+
+- [Resume](https://richard-kenigs.github.io/): summary, experience, selected work, skills, education, languages
+
+## Optional
+
+- [Sitemap](https://richard-kenigs.github.io/sitemap-index.xml): machine-readable list of pages
+- [Robots](https://richard-kenigs.github.io/robots.txt): crawl policy

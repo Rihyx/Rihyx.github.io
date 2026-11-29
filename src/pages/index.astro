@@ -1,0 +1,41 @@
+---
+import Experience from "../components/Experience.astro";
+import Hero from "../components/Hero.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Skills from "../components/Skills.astro";
+import Work from "../components/Work.astro";
+import { basics, description } from "../data/resume";
+import MainLayout from "../layouts/main.astro";
+
+const pageTitle = `${basics.name} — ${basics.headline}`;
+
+const jsonLd: Record<string, unknown> = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: basics.name,
+	url: Astro.site ? new URL("/", Astro.site).href : undefined,
+	jobTitle: basics.headline,
+	email: basics.email,
+	address: {
+		"@type": "PostalAddress",
+		addressLocality: "Hamburg",
+		addressCountry: "DE",
+	},
+	sameAs: [basics.linkedin, basics.github],
+};
+---
+
+<MainLayout title={pageTitle} description={description} jsonLd={jsonLd}>
+	<div class="page">
+		<a class="skip-link" href="#main">Skip to content</a>
+		<SiteHeader />
+		<main id="main" class="page__main" tabindex="-1">
+			<Hero />
+			<Experience />
+			<Work />
+			<Skills />
+		</main>
+		<SiteFooter />
+	</div>
+</MainLayout>
