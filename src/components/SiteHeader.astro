@@ -11,6 +11,10 @@ import { basics } from "../data/resume";
 		<a href="#work">Work</a>
 		<a href="#skills">Skills</a>
 		<a href="#contact">Contact</a>
+		<button type="button" class="theme-toggle snow-toggle" data-snow-toggle aria-pressed="true">
+			<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5"></path></svg>
+			<span class="sr-only">Falling snow</span>
+		</button>
 		<button type="button" class="theme-toggle" data-theme-toggle>
 			<span class="theme-toggle__to-dark">
 				<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
@@ -52,6 +56,25 @@ import { basics } from "../data/resume";
 			/* storage unavailable: the theme still applies for this visit */
 		}
 	});
+
+	// Falling snow is on unless it was switched off; the choice is remembered.
+	const snow = document.querySelector<HTMLButtonElement>("[data-snow-toggle]");
+	if (snow) {
+		const root = document.documentElement;
+		snow.setAttribute("aria-pressed", String(root.dataset.snow !== "off"));
+		snow.addEventListener("click", () => {
+			const on = root.dataset.snow === "off";
+			if (on) delete root.dataset.snow;
+			else root.dataset.snow = "off";
+			snow.setAttribute("aria-pressed", String(on));
+			try {
+				if (on) localStorage.removeItem("snow");
+				else localStorage.setItem("snow", "off");
+			} catch {
+				/* storage unavailable: the choice still holds for this visit */
+			}
+		});
+	}
 
 	// Keep other open tabs in step.
 	window.addEventListener("storage", (event) => {

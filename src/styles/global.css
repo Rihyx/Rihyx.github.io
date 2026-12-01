@@ -18,6 +18,13 @@
 	initial-value: 2962;
 }
 
+/* How much the rider carves: 1 on the way down, 0 while sitting on the lift. Typed so it can ease. */
+@property --carve {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 1;
+}
+
 :root {
 	color-scheme: light dark;
 
@@ -55,6 +62,9 @@
 	--rock-mid: light-dark(#7d9cc2, #2a3168);
 	--lit-mid: light-dark(#eaf3fb, #d97f7c);
 	--tree: light-dark(#2c6b5a, #0d1330);
+	/* A flake needs a faint rim to show against snow in daylight. */
+	--flake: #ffffff;
+	--flake-rim: light-dark(#c3d4e8, transparent);
 
 	--gutter: clamp(16px, 4vw, 40px);
 	--page-max: 1240px;
@@ -184,6 +194,13 @@
 		padding-top: clamp(72px, 10vw, 128px);
 	}
 
+	/* Content sits in front of the falling snow. */
+	.section,
+	.now {
+		position: relative;
+		z-index: 1;
+	}
+
 	.section-heading {
 		margin-bottom: clamp(28px, 4vw, 48px);
 	}
@@ -268,6 +285,16 @@
 		background: var(--sun);
 		border-color: var(--sun);
 		color: var(--night);
+	}
+
+	/* The snow switch only exists where the snow can fall. */
+	.snow-toggle {
+		display: none;
+	}
+
+	.snow-toggle[aria-pressed="true"] {
+		background: var(--ink);
+		color: var(--bg);
 	}
 
 	/* Both options are in the markup; show the one that leads away from the scheme on screen. */
@@ -971,6 +998,7 @@
 	/* Contact: the valley, under the treeline. */
 	.contact {
 		position: relative;
+		z-index: 1;
 		margin-top: clamp(120px, 14vw, 176px);
 		padding: clamp(28px, 5vw, 56px);
 		border-radius: 0 0 14px 14px;
@@ -1161,6 +1189,35 @@
 		fill: var(--sun);
 	}
 
+	/* The lift: a cable up the middle of the lane and a chair for the rider. Shown on the way up. */
+	.run__cable {
+		position: absolute;
+		inset: 0 calc(50% - 7px);
+		/* The cable, with a crossbar for a tower every so often. */
+		background:
+			linear-gradient(var(--ink) 0 0) center / 2px 100% no-repeat,
+			linear-gradient(var(--ink) 3px, transparent 3px) center top / 14px 160px
+			repeat-y;
+		opacity: 0;
+	}
+
+	.rider__lift {
+		fill: none;
+		stroke: var(--ink);
+		stroke-width: 3;
+		stroke-linecap: round;
+		opacity: 0;
+	}
+
+	.rider__grip {
+		fill: var(--ink);
+		stroke: none;
+	}
+
+	.snowfall {
+		display: none;
+	}
+
 	/* Only shown while it is counting. */
 	.run__altitude {
 		display: none;
@@ -1241,6 +1298,73 @@
 
 /* Scroll-driven motion: all of it follows the reader's own scrolling. */
 @media (prefers-reduced-motion: no-preference) {
+	/*
+	 * Falling snow: three sheets of flakes at different sizes and speeds, behind
+	 * the content. Each sheet is one tile taller than the screen and loops by
+	 * exactly one tile, so the loop has no seam. The header button turns it off.
+	 */
+	.snow-toggle {
+		display: grid;
+	}
+
+	:root:not([data-snow="off"]) .snowfall {
+		position: fixed;
+		inset: 0 -24px;
+		z-index: 0;
+		display: block;
+		overflow: clip;
+		pointer-events: none;
+		animation: sway 6s ease-in-out infinite alternate;
+	}
+
+	.snowfall i {
+		--dot: var(--flake) 0 66%, var(--flake-rim) 67% 99%, transparent;
+		position: absolute;
+		inset: calc(-1 * var(--tile)) 0 0;
+		background-size: var(--tile-w) var(--tile);
+		animation: snowfall var(--fall) linear infinite;
+	}
+
+	.snowfall i:nth-child(1) {
+		--tile: 520px;
+		--tile-w: 430px;
+		--fall: 11s;
+		background-image:
+			radial-gradient(circle 3px at 12% 8%, var(--dot)),
+			radial-gradient(circle 2.5px at 38% 31%, var(--dot)),
+			radial-gradient(circle 3px at 71% 19%, var(--dot)),
+			radial-gradient(circle 2.5px at 88% 57%, var(--dot)),
+			radial-gradient(circle 3px at 27% 68%, var(--dot)),
+			radial-gradient(circle 2.5px at 56% 88%, var(--dot));
+	}
+
+	.snowfall i:nth-child(2) {
+		--tile: 410px;
+		--tile-w: 330px;
+		--fall: 17s;
+		opacity: 0.8;
+		background-image:
+			radial-gradient(circle 2px at 8% 42%, var(--dot)),
+			radial-gradient(circle 1.5px at 29% 12%, var(--dot)),
+			radial-gradient(circle 2px at 47% 73%, var(--dot)),
+			radial-gradient(circle 1.5px at 66% 36%, var(--dot)),
+			radial-gradient(circle 2px at 83% 91%, var(--dot)),
+			radial-gradient(circle 1.5px at 94% 5%, var(--dot));
+	}
+
+	.snowfall i:nth-child(3) {
+		--tile: 300px;
+		--tile-w: 250px;
+		--fall: 26s;
+		opacity: 0.6;
+		background-image:
+			radial-gradient(circle 1.2px at 16% 77%, var(--dot)),
+			radial-gradient(circle 1px at 35% 24%, var(--dot)),
+			radial-gradient(circle 1.2px at 59% 51%, var(--dot)),
+			radial-gradient(circle 1px at 78% 9%, var(--dot)),
+			radial-gradient(circle 1.2px at 91% 66%, var(--dot));
+	}
+
 	/* The rider throws a spin when clicked. */
 	.run__rider.is-spinning svg {
 		transform-origin: 50% 50%;
@@ -1297,6 +1421,31 @@
 		 * …and the track appears behind the board. The window slides down while the
 		 * drawing inside slides back up, so the line itself never moves.
 		 */
+		/*
+		 * Scrolling back up, the rider takes the lift: the carving eases out to a
+		 * straight line up the cable, and the chair fades in around them.
+		 */
+		.run {
+			transition: --carve 0.45s ease-in-out;
+		}
+
+		.run[data-dir="up"] {
+			--carve: 0;
+		}
+
+		.run__cable,
+		.rider__lift {
+			transition: opacity 0.3s ease-out;
+		}
+
+		.run[data-dir="up"] .run__cable {
+			opacity: 0.45;
+		}
+
+		.run[data-dir="up"] .rider__lift {
+			opacity: 1;
+		}
+
 		.run__reveal {
 			animation: uncover linear both;
 			animation-timeline: var(--page-timeline);
@@ -1352,9 +1501,14 @@
 	}
 }
 
+/* Side to side across the lane, 30cqw either way from its middle. */
 @keyframes weave {
+	from {
+		translate: calc(50cqw - 50% - var(--carve) * 30cqw) 0;
+	}
+
 	to {
-		translate: calc(80cqw - 50%) 0;
+		translate: calc(50cqw - 50% + var(--carve) * 30cqw) 0;
 	}
 }
 
@@ -1368,13 +1522,29 @@
 	}
 
 	25% {
-		rotate: 24deg;
+		rotate: calc(var(--carve) * 24deg);
 		animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);
 	}
 
 	75% {
-		rotate: -24deg;
+		rotate: calc(var(--carve) * -24deg);
 		animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);
+	}
+}
+
+@keyframes snowfall {
+	to {
+		translate: 0 var(--tile);
+	}
+}
+
+@keyframes sway {
+	from {
+		translate: -14px 0;
+	}
+
+	to {
+		translate: 14px 0;
 	}
 }
 
