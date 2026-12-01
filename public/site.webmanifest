@@ -1,0 +1,14 @@
+{
+	"name": "Richard Kenigs — Senior Full-Stack Engineer",
+	"short_name": "Richard Kenigs",
+	"description": "Resume and selected work of Richard Kenigs, Senior Full-Stack Engineer in Hamburg.",
+	"start_url": "/",
+	"display": "browser",
+	"background_color": "#151c3a",
+	"theme_color": "#0b1027",
+	"icons": [
+		{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+		{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+	]
+}

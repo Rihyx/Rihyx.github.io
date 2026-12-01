@@ -1,0 +1,21 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import { basics } from "../data/resume";
+import MainLayout from "../layouts/main.astro";
+---
+
+<MainLayout
+	title={`Page not found — ${basics.name}`}
+	description="This page does not exist. The resume is on the home page."
+	noindex
+>
+	<a class="skip-link" href="#main">Skip to content</a>
+	<div class="page">
+		<SiteHeader />
+		<main id="main" tabindex="-1" class="lost">
+			<h1>Off piste</h1>
+			<p>There is no page at this address. The whole resume is on the home page.</p>
+			<a class="btn btn--primary" href="/">Back to the resume</a>
+		</main>
+	</div>
+</MainLayout>

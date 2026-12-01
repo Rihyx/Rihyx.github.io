@@ -2,8 +2,8 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 
-/** GitHub Pages URL for this repo; update if you add a custom domain. */
-const site = "https://rihyx.github.io";
+/** The custom domain GitHub Pages serves this repo on. Canonical URLs and the sitemap are built from it. */
+const site = "https://richard.kenigs.dev";
 
 /** Dev server needs relaxed CSP so Vite HMR (eval/WS) keeps working. */
 const isDev = process.env.NODE_ENV !== "production";

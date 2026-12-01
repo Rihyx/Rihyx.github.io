@@ -48,7 +48,7 @@ export const basics = {
 	focus: "Node.js, TypeScript, React/Next.js & AWS",
 	email: "rihards.kenigs@gmail.com",
 	location: "Hamburg, Germany",
-	site: "rihyx.github.io",
+	site: "richard.kenigs.dev",
 	yearsOfExperience: "10+",
 	cv: "/Richard_Kenigs_CV.pdf",
 	github: "https://github.com/Rihyx",
