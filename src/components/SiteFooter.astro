@@ -2,10 +2,33 @@
 import { basics } from "../data/resume";
 
 const built = new Date();
-const updated = built.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+const updated = built.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 ---
 
-<footer class="site-footer">
-	<span>© {built.getFullYear()} {basics.name}</span>
-	<span>Last updated {updated}</span>
+<footer id="contact" class="contact">
+	<h2>Need something shipped?</h2>
+	<p>I’m in {basics.location}. Email is the fastest way to reach me.</p>
+	<a class="contact__email" href={`mailto:${basics.email}`}>{basics.email}</a>
+	<div class="contact__links">
+		<a href={basics.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+		<a href={basics.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+		<a href={basics.cv} download>Download CV (PDF)</a>
+	</div>
+	<p class="contact__legal">
+		© {built.getFullYear()} {basics.name}. Last updated {updated}.
+	</p>
 </footer>
+
+<!-- Scroll progress: the ship crosses the page as you read. Shown only where scroll-driven animation runs. -->
+<div class="tide" aria-hidden="true">
+	<svg class="tide__ship" viewBox="0 0 76 30" width="76" height="30">
+		<rect class="tide__bridge" x="6" y="5" width="9" height="15"></rect>
+		<rect x="18" y="12" width="11" height="8" fill="#f9be2e"></rect>
+		<rect x="30" y="12" width="11" height="8" fill="#ff6a3d"></rect>
+		<rect x="42" y="12" width="11" height="8" fill="#2db5a9"></rect>
+		<rect x="54" y="12" width="11" height="8" fill="#f9be2e"></rect>
+		<rect x="24" y="4" width="11" height="8" fill="#2db5a9"></rect>
+		<rect x="36" y="4" width="11" height="8" fill="#ff6a3d"></rect>
+		<path class="tide__hull" d="M1 20h74l-7 9H7z"></path>
+	</svg>
+</div>

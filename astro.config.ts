@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 
 /** GitHub Pages URL for this repo; update if you add a custom domain. */
-const site = "https://richard-kenigs.github.io";
+const site = "https://rihyx.github.io";
 
 /** Dev server needs relaxed CSP so Vite HMR (eval/WS) keeps working. */
 const isDev = process.env.NODE_ENV !== "production";
@@ -30,31 +30,22 @@ export default defineConfig({
 	// Astro generates metric-matched fallback faces, so the swap to the web font doesn't shift layout.
 	fonts: [
 		{
-			name: "Inter",
-			cssVariable: "--font-inter",
+			name: "Big Shoulders Display",
+			cssVariable: "--font-big-shoulders",
+			provider: fontProviders.fontsource(),
+			weights: ["100 900"],
+			styles: ["normal"],
+			subsets: ["latin"],
+			fallbacks: ["Impact", "Haettenschweiler", "Arial Narrow", "sans-serif"],
+		},
+		{
+			name: "Hanken Grotesk",
+			cssVariable: "--font-hanken",
 			provider: fontProviders.fontsource(),
 			weights: ["100 900"],
 			styles: ["normal"],
 			subsets: ["latin"],
 			fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
-		},
-		{
-			name: "Space Grotesk",
-			cssVariable: "--font-space-grotesk",
-			provider: fontProviders.fontsource(),
-			weights: ["300 700"],
-			styles: ["normal"],
-			subsets: ["latin"],
-			fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
-		},
-		{
-			name: "JetBrains Mono",
-			cssVariable: "--font-jetbrains-mono",
-			provider: fontProviders.fontsource(),
-			weights: ["100 800"],
-			styles: ["normal"],
-			subsets: ["latin"],
-			fallbacks: ["ui-monospace", "SFMono-Regular", "monospace"],
 		},
 	],
 	vite: {

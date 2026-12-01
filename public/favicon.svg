@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Richard Kenigs">
-	<rect width="64" height="64" rx="14" fill="#2f4bff" />
+	<rect width="64" height="64" rx="10" fill="#f9be2e" />
 	<path
-		fill="#ffffff"
+		fill="#0c2f3a"
 		d="M16 14h8v16.2L38.5 14H49L33.2 31.2 49.8 50H39l-15-17.2V50h-8z"
 	/>
 </svg>

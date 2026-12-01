@@ -1,12 +1,13 @@
 ---
 interface Props {
-	index: string;
+	/** One plain sentence under the heading. */
+	note?: string;
 }
 
-const { index } = Astro.props;
+const { note } = Astro.props;
 ---
 
 <div class="section-heading">
-	<span class="section-heading__index" aria-hidden="true">{index}</span>
 	<h2><slot /></h2>
+	{note && <p>{note}</p>}
 </div>

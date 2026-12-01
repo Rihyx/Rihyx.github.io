@@ -2,7 +2,7 @@
  * Site content. Mirrors Richard Kenigs' CV (no phone number on the page).
  */
 
-/** Index into the four-colour palette (`--c1` … `--c4`). */
+/** Index into the four container colours: 1 yellow, 2 orange, 3 teal, 4 blue. */
 export type Tone = 1 | 2 | 3 | 4;
 
 export interface ExperienceItem {
@@ -14,13 +14,25 @@ export interface ExperienceItem {
 	url?: string;
 	tone: Tone;
 	current?: boolean;
+	/** The one result worth reading first, set large beside the role. */
+	figure: { value: string; label: string };
 	highlights: string[];
 	tags: string[];
 }
 
+/** One layer of the stack, listed top (browser) to bottom (infrastructure). */
+export interface StackLayer {
+	id: string;
+	title: string;
+	about: string;
+	tone: Tone;
+	/** The two or three tools named on the hero container. */
+	headline: string;
+	items: string[];
+}
+
 export interface SkillGroup {
 	title: string;
-	tone: Tone;
 	items: string[];
 }
 
@@ -38,21 +50,25 @@ export const basics = {
 	focus: "Node.js, TypeScript, React/Next.js & AWS",
 	email: "rihards.kenigs@gmail.com",
 	location: "Hamburg, Germany",
-	site: "richard-kenigs.github.io",
+	site: "rihyx.github.io",
 	yearsOfExperience: "10+",
+	cv: "/Richard_Kenigs_CV.pdf",
 	github: "https://github.com/Rihyx",
 	linkedin: "https://www.linkedin.com/in/richard-kenigs/",
 };
 
+export const tagline =
+	"Senior full-stack engineer in Hamburg, shipping production software since 2015: parcel logistics, bank integrations, cross-chain bridges.";
+
 export const summary =
-	"Senior Full-Stack Engineer with 10+ years delivering platforms in fintech, logistics, and Web3. I scaled a decentralized storage product to 30k daily users, shipped 20+ PSD2 banking integrations, and automated cross-border logistics. I work in Node.js, TypeScript, React/Next.js, and AWS, from architecture and infrastructure-as-code through to production.";
+	"I scaled a decentralized storage product to 30k daily users, shipped 20+ PSD2 banking integrations, and automated cross-border logistics. I work in Node.js, TypeScript, React/Next.js, and AWS, and own the whole stack from architecture and infrastructure-as-code through to production.";
 
 export const description =
 	"Senior Full-Stack Engineer in Hamburg. 10+ years with Node.js, TypeScript, React/Next.js, and AWS across fintech, logistics, and Web3.";
 
 export const now = {
 	role: "Senior Engineer at OpsLayer",
-	text: "Leading DataHaven, a decentralized storage protocol, with a team of 3 — 30k daily users and 2 million file uploads.",
+	text: "Leading DataHaven at OpsLayer, a decentralized storage protocol, with a team of 3. It serves 30k daily users and has taken 2 million file uploads.",
 	url: "https://datahaven.xyz",
 	label: "datahaven.xyz",
 };
@@ -66,6 +82,7 @@ export const experience: ExperienceItem[] = [
 		url: "https://opslayer.com",
 		tone: 1,
 		current: true,
+		figure: { value: "30k", label: "daily users on DataHaven" },
 		highlights: [
 			"Led end-to-end delivery of DataHaven, a decentralized storage protocol, with a team of 3. Scaled it to 30k daily users and 2 million file uploads.",
 			"Owned the technical roadmap, turning stakeholder needs into tickets and keeping sprint delivery steady.",
@@ -93,6 +110,7 @@ export const experience: ExperienceItem[] = [
 		location: "Hamburg, Germany",
 		url: "https://e-farm.com",
 		tone: 2,
+		figure: { value: "99.9%", label: "uptime for global machinery operations" },
 		highlights: [
 			"Built and scaled Node.js microservices with NestJS and Express for global machinery operations, at 99.9% uptime.",
 			"Built a PDF service that renders invoice layouts with React and Puppeteer in a headless browser.",
@@ -118,6 +136,7 @@ export const experience: ExperienceItem[] = [
 		location: "Hamburg, Germany",
 		url: "https://www.linkedin.com/company/qwist",
 		tone: 3,
+		figure: { value: "20+", label: "bank APIs integrated under PSD2" },
 		highlights: [
 			"Integrated 20+ bank APIs under PSD2, including Revolut, Commerzbank, and Erste/Sparkasse.",
 			"Designed OAuth2 and JWT authentication for regulated banking portals.",
@@ -143,6 +162,7 @@ export const experience: ExperienceItem[] = [
 		location: "Hamburg, Germany",
 		url: "https://www.hermesworld.com",
 		tone: 4,
+		figure: { value: "DE–CN", label: "cross-border parcel routes automated" },
 		highlights: [
 			"Launched a shipping engine that calculated tax and duty and generated documents for cross-border parcels, including routes from Germany to China.",
 			"Built a parcel tracking system in Node.js and React used by thousands of customers.",
@@ -166,35 +186,17 @@ export const education: EducationItem[] = [
 	},
 ];
 
-export const skills: SkillGroup[] = [
+export const stack: StackLayer[] = [
 	{
-		title: "Core",
+		id: "interface",
+		title: "Interface",
+		about: "What people see and click.",
 		tone: 1,
-		items: ["Node.js", "TypeScript", "React", "Next.js", "AWS"],
-	},
-	{
-		title: "Backend",
-		tone: 2,
+		headline: "React, Next.js, Tailwind",
 		items: [
-			"NestJS",
-			"Express",
-			"Hapi",
-			"tRPC",
-			"REST",
-			"gRPC",
-			"RabbitMQ",
-			"Zod",
-		],
-	},
-	{
-		title: "Data",
-		tone: 3,
-		items: ["PostgreSQL", "Drizzle", "MongoDB", "DynamoDB"],
-	},
-	{
-		title: "Frontend",
-		tone: 4,
-		items: [
+			"React",
+			"Next.js",
+			"Server Components",
 			"TanStack Query",
 			"Tailwind CSS",
 			"Mantine",
@@ -206,13 +208,38 @@ export const skills: SkillGroup[] = [
 		],
 	},
 	{
-		title: "Web3",
-		tone: 1,
-		items: ["Moonbeam", "Polkadot", "Wagmi", "Viem", "Wormhole", "XCM"],
+		id: "services",
+		title: "Services",
+		about: "APIs, queues, and business logic.",
+		tone: 2,
+		headline: "Node.js, TypeScript, NestJS",
+		items: [
+			"Node.js",
+			"TypeScript",
+			"NestJS",
+			"Express",
+			"Hapi",
+			"tRPC",
+			"REST",
+			"gRPC",
+			"RabbitMQ",
+			"Zod",
+		],
 	},
 	{
-		title: "Cloud & DevOps",
-		tone: 2,
+		id: "data",
+		title: "Data",
+		about: "Where state lives.",
+		tone: 3,
+		headline: "PostgreSQL, MongoDB, DynamoDB",
+		items: ["PostgreSQL", "Drizzle", "MongoDB", "Mongoose", "DynamoDB"],
+	},
+	{
+		id: "cloud",
+		title: "Cloud",
+		about: "How it runs and gets released.",
+		tone: 4,
+		headline: "AWS CDK, Docker, Kubernetes",
 		items: [
 			"AWS CDK",
 			"Lambda",
@@ -221,17 +248,24 @@ export const skills: SkillGroup[] = [
 			"EventBridge",
 			"Docker",
 			"Kubernetes",
+			"CI/CD",
 			"Sentry",
 		],
 	},
+];
+
+/** Skills that cut across every layer rather than sitting in one. */
+export const crossCutting: SkillGroup[] = [
+	{
+		title: "Web3",
+		items: ["Moonbeam", "Polkadot", "EVM", "Wagmi", "Viem", "Wormhole", "XCM"],
+	},
 	{
 		title: "Auth",
-		tone: 3,
 		items: ["OAuth2", "JWT", "Auth0"],
 	},
 	{
 		title: "Testing",
-		tone: 4,
 		items: ["Jest", "Vitest", "Playwright", "Mocha"],
 	},
 ];

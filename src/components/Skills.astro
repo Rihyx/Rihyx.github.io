@@ -1,33 +1,63 @@
 ---
-import { basics, education, languages, skills } from "../data/resume";
+import { crossCutting, education, languages, stack } from "../data/resume";
 import SectionHeading from "./SectionHeading.astro";
 ---
 
-<section class="split">
-	<div id="skills" class="card section-card skills">
-		<SectionHeading index="03">Skills</SectionHeading>
+<section id="skills" class="section">
+	<SectionHeading note="Full stack, drawn as one: the browser on top, infrastructure at the bottom.">
+		Skills
+	</SectionHeading>
+
+	<div class="layers">
 		{
-			skills.map((group) => (
-				<div class="skill-group">
-					<h3 class="mono-label label--slash">{group.title}</h3>
-					<ul class="chips">
-						{group.items.map((item) => (
-							<li class={`chip tint-${group.tone}`}>{item}</li>
+			stack.map((layer, i) => (
+				<article
+					id={`layer-${layer.id}`}
+					class={`layer tone-${layer.tone}`}
+					style={`--from: ${i % 2 === 0 ? "-7%" : "7%"}`}
+				>
+					<header class="layer__plate">
+						<h3>{layer.title}</h3>
+						<p>{layer.about}</p>
+					</header>
+					<ul class="layer__items">
+						{layer.items.map((item) => (
+							<li>{item}</li>
 						))}
 					</ul>
-				</div>
+				</article>
 			))
 		}
 	</div>
 
-	<div class="split__side">
-		<div id="education" class="card side-card">
-			<h2 class="mono-label label--slash">Education</h2>
+	<div class="across">
+		<h3 class="across__title">Carried across every layer</h3>
+		<div class="across__grid">
+			{
+				crossCutting.map((group) => (
+					<div class="across__group">
+						<h4>{group.title}</h4>
+						<ul class="tags">
+							{group.items.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<section class="section facts">
+	<div id="education" class="facts__block">
+		<h2>Education</h2>
+		<ul class="facts__list">
 			{
 				education.map((item) => (
-					<div class="edu">
-						<div class="side-card__title">{item.degree}</div>
-						<div class="side-card__text">
+					<li>
+						<strong>{item.degree}</strong>
+						<span>
 							{item.url ? (
 								<a href={item.url} target="_blank" rel="noopener noreferrer">
 									{item.school}
@@ -35,32 +65,24 @@ import SectionHeading from "./SectionHeading.astro";
 							) : (
 								item.school
 							)}
-							{" · "}
-							<span class="mono edu__period">{item.period}</span>
-						</div>
-					</div>
+							, {item.period}
+						</span>
+					</li>
 				))
 			}
-		</div>
-
-		<div class="side-card solid-4">
-			<h2 class="mono-label">// languages</h2>
-			<ul class="pairs">
-				{
-					languages.map((language) => (
-						<li>
-							<strong>{language.name}</strong>
-							{language.level && <span>{language.level}</span>}
-						</li>
-					))
-				}
-			</ul>
-		</div>
-
-		<div id="contact" class="side-card side-card--grow solid-2">
-			<h2 class="contact__title">Let’s build something good.</h2>
-			<p>Based in {basics.location}. The fastest way to reach me is email.</p>
-			<a href={`mailto:${basics.email}`} class="btn btn--ink">{basics.email}</a>
-		</div>
+		</ul>
+	</div>
+	<div class="facts__block">
+		<h2>Languages</h2>
+		<ul class="facts__list facts__list--pairs">
+			{
+				languages.map((language) => (
+					<li>
+						<strong>{language.name}</strong>
+						{language.level && <span>{language.level}</span>}
+					</li>
+				))
+			}
+		</ul>
 	</div>
 </section>

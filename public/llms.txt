@@ -6,9 +6,9 @@ The site is a single page. The HTML page is the source of truth for biographical
 
 ## Pages
 
-- [Resume](https://richard-kenigs.github.io/): summary, experience, selected work, skills, education, languages
+- [Resume](https://rihyx.github.io/): summary, experience, selected work, skills, education, languages
 
 ## Optional
 
-- [Sitemap](https://richard-kenigs.github.io/sitemap-index.xml): machine-readable list of pages
-- [Robots](https://richard-kenigs.github.io/robots.txt): crawl policy
+- [Sitemap](https://rihyx.github.io/sitemap-index.xml): machine-readable list of pages
+- [Robots](https://rihyx.github.io/robots.txt): crawl policy
