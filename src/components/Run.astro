@@ -1,0 +1,96 @@
+---
+/**
+ * The run: a lane down the left edge of the page. A snowboarder descends it
+ * as the reader scrolls and leaves a carved track behind; scrolling back up,
+ * they ride the chairlift. Decorative only.
+ *
+ * The track is drawn with the same curve the rider's easing follows
+ * (cubic-bezier(.37, 0, .63, 1) per half turn), so board and line stay together.
+ */
+const TURNS = { wide: 12, narrow: 18 };
+
+function track(turns: number) {
+	let d = "M20 0";
+	for (let i = 0; i < turns * 2; i++) {
+		const y = i * 100;
+		const from = i % 2 === 0 ? 20 : 80;
+		const to = i % 2 === 0 ? 80 : 20;
+		d += `C${from} ${y + 37} ${to} ${y + 63} ${to} ${y + 100}`;
+	}
+	return d;
+}
+---
+
+<div class="run" aria-hidden="true">
+	<svg class="run__summit" viewBox="0 0 32 28" width="32" height="28">
+		<path class="run__peak" d="M2 26L13 6l5 8 3-4 9 16z"></path>
+		<path class="run__cap" d="M13 6l5 8-3 1.5-2-3-2.4 3.2-1.2-1.5z"></path>
+	</svg>
+
+	<div class="run__course">
+		<div class="run__cable"></div>
+		<div class="run__reveal">
+			{
+				Object.entries(TURNS).map(([size, turns]) => (
+					<svg
+						class={`run__track run__track--${size}`}
+						viewBox={`0 0 100 ${turns * 200}`}
+						preserveAspectRatio="none"
+					>
+						<path d={track(turns)} />
+					</svg>
+				))
+			}
+		</div>
+
+		<div class="run__y">
+			<div class="run__rider" data-rider>
+				<svg viewBox="0 0 48 48">
+					<!-- The chair's hanger goes behind the rider, its frame and bar in front. -->
+					<g class="rider__lift">
+						<path d="M24 22V-16"></path>
+						<rect class="rider__grip" x="19" y="-22" width="10" height="7" rx="2"></rect>
+					</g>
+					<rect class="rider__board" x="3" y="36" width="42" height="7" rx="3.5"></rect>
+					<path class="rider__legs" d="M15 37l5-10M33 37l-5-10"></path>
+					<path class="rider__arms" d="M19 18L8 23M29 18l11-5"></path>
+					<rect class="rider__jacket" x="17" y="14" width="14" height="15" rx="5"></rect>
+					<circle class="rider__helmet" cx="24" cy="9" r="6"></circle>
+					<rect class="rider__goggles" x="19.4" y="7" width="9.2" height="3.8" rx="1.9"></rect>
+					<path class="rider__lift" d="M6 32V17M42 32V17M6 25h36"></path>
+				</svg>
+			</div>
+		</div>
+	</div>
+
+	<p class="run__altitude"></p>
+</div>
+
+<script>
+	// Which way the page is moving: down the run on the board, back up on the lift.
+	const run = document.querySelector<HTMLElement>(".run");
+	if (run) {
+		let anchor = scrollY;
+		addEventListener(
+			"scroll",
+			() => {
+				// Back at the summit the rider gets off the lift.
+				if (scrollY <= 0) {
+					run.dataset.dir = "down";
+					anchor = 0;
+				} else if (Math.abs(scrollY - anchor) > 12) {
+					run.dataset.dir = scrollY < anchor ? "up" : "down";
+					anchor = scrollY;
+				}
+			},
+			{ passive: true },
+		);
+	}
+
+	// Click the rider and they throw a spin. Mouse-only extra, nothing depends on it.
+	const rider = document.querySelector<HTMLElement>("[data-rider]");
+	rider?.addEventListener("click", () => rider.classList.add("is-spinning"));
+	rider?.addEventListener("animationend", (event) => {
+		if (event.animationName === "spin") rider.classList.remove("is-spinning");
+	});
+</script>

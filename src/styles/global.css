@@ -1,13 +1,28 @@
 @import "tailwindcss";
 
 /*
- * Theme: the Hamburg container port. "Full stack" is drawn as a literal stack
- * of shipping containers, one per layer, in four container colours.
+ * Theme: one descent. The hero is the sky over a mountain range, the rest of
+ * the page is the snow below it, and a snowboarder rides the left edge down to
+ * the valley as you scroll. Light theme is a bluebird day, dark is dusk.
  * Font families (with their fallbacks) come from the Astro Fonts API, see astro.config.
  */
 @theme inline {
 	--font-sans: var(--font-hanken);
-	--font-display: var(--font-big-shoulders);
+	--font-display: var(--font-unbounded);
+}
+
+/* The altimeter counts down in whole metres, so the value has to be typed to animate. */
+@property --altitude {
+	syntax: "<integer>";
+	inherits: false;
+	initial-value: 2962;
+}
+
+/* How much the rider carves: 1 on the way down, 0 while sitting on the lift. Typed so it can ease. */
+@property --carve {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 1;
 }
 
 :root {
@@ -22,22 +37,56 @@
 		color-scheme: light;
 	}
 
-	/* Ground and ink swap between themes; the container colours stay fixed. */
-	--petrol: #0c2f3a;
-	--fog: #eaf0ee;
-	--yellow: #f9be2e;
-	--orange: #ff6a3d;
-	--teal: #2db5a9;
-	--blue: #2f60d8;
+	/* Ground, ink, and sky swap between themes; the four mountain colours stay fixed. */
+	--night: #131a35;
+	--snow: #f1f5fa;
+	--sun: #ffc94a;
+	--glow: #ff9273;
+	--ice: #79cdf0;
+	--pine: #23705a;
 
-	--bg: light-dark(var(--fog), var(--petrol));
-	--surface: light-dark(#f8fbfa, #113a47);
-	--ink: light-dark(var(--petrol), var(--fog));
-	--ink-2: light-dark(#2c4c55, #c9d9d7);
-	--muted: light-dark(#47636b, #a3bcbd);
-	--line: light-dark(#c6d5d2, #25525f);
+	--bg: light-dark(var(--snow), #151c3a);
+	--surface: light-dark(#ffffff, #1e2750);
+	--ink: light-dark(var(--night), #eef2fa);
+	--ink-2: light-dark(#35406a, #c6cee6);
+	--muted: light-dark(#55608a, #9aa5cc);
+	--line: light-dark(#cfd9e8, #2c376a);
+
+	--sky-top: light-dark(#a8d3f3, #0b1027);
+	--sky-low: light-dark(#dceffb, #2b2f68);
+	--sky-horizon: light-dark(#fbeede, #7a4763);
+	--star: light-dark(transparent, #8e99d0);
+	--disc: light-dark(#ffe07a, #f4ecd2);
+	--rock-far: light-dark(#a9c2dd, #454a86);
+	--lit-far: light-dark(#ffffff, #ff9d85);
+	--rock-mid: light-dark(#7d9cc2, #2a3168);
+	--lit-mid: light-dark(#eaf3fb, #d97f7c);
+	--tree: light-dark(#2c6b5a, #0d1330);
+	/* A flake needs a faint rim to show against snow in daylight. */
+	--flake: #ffffff;
+	--flake-rim: light-dark(#c3d4e8, transparent);
 
 	--gutter: clamp(16px, 4vw, 40px);
+	--page-max: 1240px;
+	/* The run's lane, and how far the content is pushed right to make room for it. */
+	--lane: 64px;
+	--rider: 52px;
+	--turns: 12;
+	--run-left: var(--gutter);
+	--indent: calc(var(--gutter) + var(--lane) + 16px);
+	/* From the content column's left edge back to the viewport's. */
+	--bleed-left: calc(
+		-1 *
+		(max(0px, (100vw - var(--page-max)) / 2) + var(--indent))
+	);
+
+	@media (max-width: 640px) {
+		--lane: 30px;
+		--rider: 30px;
+		--turns: 18;
+		--run-left: 6px;
+		--indent: 46px;
+	}
 }
 
 @layer base {
@@ -60,14 +109,14 @@
 	}
 
 	::selection {
-		background: var(--yellow);
-		color: var(--petrol);
+		background: var(--sun);
+		color: var(--night);
 	}
 
 	a {
 		color: inherit;
 		text-decoration: underline;
-		text-decoration-color: var(--orange);
+		text-decoration-color: var(--glow);
 		text-decoration-thickness: 2px;
 		text-underline-offset: 4px;
 	}
@@ -88,36 +137,37 @@
 }
 
 @layer components {
-	/* Container colours. `--on` is the text colour that sits on the fill. */
+	/* Mountain colours, summit to base. `--on` is the text colour that sits on the fill. */
 	.tone-1 {
-		--fill: var(--yellow);
-		--on: var(--petrol);
-		--chip: color-mix(in srgb, var(--yellow), white 55%);
+		--fill: var(--sun);
+		--on: var(--night);
+		--chip: color-mix(in srgb, var(--sun), white 55%);
 	}
 
 	.tone-2 {
-		--fill: var(--orange);
-		--on: var(--petrol);
-		--chip: color-mix(in srgb, var(--orange), white 55%);
+		--fill: var(--glow);
+		--on: var(--night);
+		--chip: color-mix(in srgb, var(--glow), white 55%);
 	}
 
 	.tone-3 {
-		--fill: var(--teal);
-		--on: var(--petrol);
-		--chip: color-mix(in srgb, var(--teal), white 55%);
+		--fill: var(--ice);
+		--on: var(--night);
+		--chip: color-mix(in srgb, var(--ice), white 55%);
 	}
 
 	.tone-4 {
-		--fill: var(--blue);
+		--fill: var(--pine);
 		--on: #ffffff;
-		--chip: color-mix(in srgb, var(--blue), black 40%);
+		--chip: color-mix(in srgb, var(--pine), black 38%);
 	}
 
 	/* Page shell */
 	.page {
-		max-width: 1180px;
+		position: relative;
+		max-width: var(--page-max);
 		margin: 0 auto;
-		padding: 24px var(--gutter) 72px;
+		padding: 24px var(--gutter) 72px var(--indent);
 	}
 
 	.skip-link {
@@ -144,6 +194,13 @@
 		padding-top: clamp(72px, 10vw, 128px);
 	}
 
+	/* Content sits in front of the falling snow. */
+	.section,
+	.now {
+		position: relative;
+		z-index: 1;
+	}
+
 	.section-heading {
 		margin-bottom: clamp(28px, 4vw, 48px);
 	}
@@ -153,24 +210,25 @@
 	.contact h2 {
 		font-family: var(--font-display);
 		font-weight: 800;
-		text-transform: uppercase;
-		line-height: 0.92;
-		letter-spacing: 0.005em;
+		line-height: 1.04;
+		letter-spacing: -0.025em;
 	}
 
 	.section-heading h2 {
-		font-size: clamp(52px, 8vw, 96px);
+		font-size: clamp(34px, 5.4vw, 64px);
 	}
 
 	.section-heading p {
-		margin-top: 12px;
+		margin-top: 14px;
 		max-width: 56ch;
 		font-size: 19px;
 		color: var(--ink-2);
 	}
 
-	/* Header */
+	/* Header. It and the hero sit in the sky, above the range's layers. */
 	.site-header {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -187,12 +245,12 @@
 		place-items: center;
 		width: 48px;
 		height: 48px;
-		border-radius: 6px;
-		background: var(--yellow);
-		color: var(--petrol);
+		border-radius: 12px;
+		background: var(--ink);
+		color: var(--bg);
 		font-family: var(--font-display);
-		font-weight: 900;
-		font-size: 26px;
+		font-weight: 800;
+		font-size: 15px;
 		line-height: 1;
 	}
 
@@ -210,7 +268,7 @@
 	}
 
 	.site-nav a:hover {
-		text-decoration-color: var(--orange);
+		text-decoration-color: var(--glow);
 	}
 
 	.theme-toggle {
@@ -220,12 +278,23 @@
 		height: 44px;
 		margin-left: 4px;
 		border: 2px solid var(--ink);
-		border-radius: 8px;
+		border-radius: 12px;
 	}
 
 	.theme-toggle:hover {
-		background: var(--yellow);
-		color: var(--petrol);
+		background: var(--sun);
+		border-color: var(--sun);
+		color: var(--night);
+	}
+
+	/* The snow switch only exists where the snow can fall. */
+	.snow-toggle {
+		display: none;
+	}
+
+	.snow-toggle[aria-pressed="true"] {
+		background: var(--ink);
+		color: var(--bg);
 	}
 
 	/* Both options are in the markup; show the one that leads away from the scheme on screen. */
@@ -257,32 +326,25 @@
 
 	/* Hero */
 	.hero {
-		display: grid;
-		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-		align-items: end;
-		gap: 48px clamp(32px, 6vw, 88px);
-		padding-top: clamp(40px, 7vw, 88px);
-		/* Keeps the crane cables from running up through the header. */
-		overflow: clip;
-		overflow-clip-margin: 8px;
+		position: relative;
+		z-index: 1;
+		padding-top: clamp(36px, 6vw, 72px);
+	}
+
+	.hero__intro {
+		max-width: 660px;
 	}
 
 	.hero h1 {
 		font-family: var(--font-display);
 		font-weight: 900;
-		font-size: clamp(84px, 15.5vw, 200px);
-		line-height: 0.84;
-		letter-spacing: -0.01em;
-		text-transform: uppercase;
+		font-size: clamp(50px, 10.4vw, 124px);
+		line-height: 0.96;
+		letter-spacing: -0.04em;
 	}
 
 	.hero h1 span {
 		display: block;
-	}
-
-	.hero h1 span:last-child {
-		color: transparent;
-		-webkit-text-stroke: 2px var(--ink);
 	}
 
 	.hero__who {
@@ -296,10 +358,9 @@
 		flex: none;
 		width: 112px;
 		height: 112px;
-		border-radius: 10px;
+		border: 4px solid var(--surface);
+		border-radius: 50%;
 		object-fit: cover;
-		rotate: -4deg;
-		box-shadow: 6px 6px 0 var(--yellow);
 	}
 
 	.hero__tagline {
@@ -321,7 +382,6 @@
 		flex-wrap: wrap;
 		gap: 12px;
 		margin-top: 28px;
-		padding-bottom: 6px;
 	}
 
 	.btn {
@@ -330,161 +390,128 @@
 		min-height: 48px;
 		padding: 0 20px;
 		border: 2px solid var(--ink);
-		border-radius: 8px;
-		background: var(--surface);
+		border-radius: 12px;
 		font-weight: 700;
 		text-decoration: none;
-		box-shadow: 3px 3px 0 var(--ink);
 		transition:
-			translate 0.12s ease-out,
-			box-shadow 0.12s ease-out;
+			background-color 0.15s ease-out,
+			color 0.15s ease-out;
 	}
 
 	.btn:hover {
-		translate: -2px -2px;
-		box-shadow: 5px 5px 0 var(--ink);
-	}
-
-	.btn:active {
-		translate: 2px 2px;
-		box-shadow: 1px 1px 0 var(--ink);
+		background: var(--ink);
+		color: var(--bg);
 	}
 
 	.btn--primary {
-		background: var(--yellow);
-		color: var(--petrol);
+		border-color: var(--sun);
+		background: var(--sun);
+		color: var(--night);
 	}
 
-	/* The container yard: one box per layer of the stack. */
-	.yard__note {
-		margin-bottom: 14px;
-		color: var(--muted);
-		font-size: 15px;
+	.btn--primary:hover {
+		border-color: var(--ink);
 	}
 
-	.yard__stack {
-		display: flex;
-		flex-direction: column;
-		gap: 3px;
-	}
-
-	/* Stacked by hand, so nothing lines up exactly. */
-	.yard__stack li:nth-child(1) {
-		margin-inline: 0 22px;
-	}
-
-	.yard__stack li:nth-child(2) {
-		margin-inline: 16px 6px;
-	}
-
-	.yard__stack li:nth-child(3) {
-		margin-inline: 4px 18px;
-	}
-
-	.yard__stack li:nth-child(4) {
-		margin-inline: 22px 0;
-	}
-
-	.yard__quay {
-		height: 10px;
-		margin-inline: -8px;
-		border-radius: 2px;
-		background: repeating-linear-gradient(
-			90deg,
-			var(--ink) 0 22px,
-			var(--yellow) 22px 44px
-		);
-	}
-
-	.box {
+	/*
+	 * The range. Its layers are absolutely placed, so they paint over the
+	 * unpositioned page but under the header and hero (z-index 1).
+	 */
+	.range {
+		--range-h: clamp(220px, 33.34vw, 660px);
 		position: relative;
-		display: flex;
-		align-items: center;
-		min-height: clamp(84px, 9vw, 104px);
-		padding: 14px 20px;
-		border-radius: 5px;
-		border-block: 7px solid color-mix(in srgb, var(--fill), black 22%);
-		color: var(--on);
-		text-decoration: none;
-		background-color: var(--fill);
-		/* Corrugated side panel. */
-		background-image: repeating-linear-gradient(
-			90deg,
-			transparent 0 9px,
-			rgb(0 0 0 / 0.14) 9px 11px,
-			transparent 11px 18px,
-			rgb(255 255 255 / 0.16) 18px 20px
-		);
-		transition: translate 0.18s ease-out;
+		height: var(--range-h);
+		margin-top: 12px;
 	}
 
-	.box:hover {
-		translate: 12px 0;
-	}
-
-	/* The marking plate: a flat patch so the lettering stays readable. */
-	.box__plate {
-		display: flex;
-		flex-direction: column;
-		padding: 4px 14px 6px;
-		border-radius: 3px;
-		background: var(--fill);
-	}
-
-	.box__name {
-		font-family: var(--font-display);
-		font-weight: 800;
-		font-size: clamp(28px, 3vw, 36px);
-		line-height: 1;
-		letter-spacing: 0.02em;
-		text-transform: uppercase;
-	}
-
-	.box__tools {
-		font-size: 15px;
-		font-weight: 600;
-	}
-
-	/* The crane cable: only drawn while a box is being lowered. */
-	.box::after {
-		content: "";
+	.range__sky,
+	.range__scene,
+	.range__front {
 		position: absolute;
-		left: 50%;
-		bottom: calc(100% + 7px);
-		width: 2px;
-		height: 100vh;
-		background: var(--ink);
-		transform-origin: top;
-		scale: 1 0;
+		left: var(--bleed-left);
+		width: 100vw;
 	}
 
-	@media (prefers-reduced-motion: no-preference) {
-		.yard__stack li {
-			--delay: calc(var(--order) * 0.34s + 0.15s);
-			animation: lower 0.62s cubic-bezier(0.3, 1.25, 0.55, 1) var(--delay)
-				backwards;
-		}
-
-		.yard__stack .box::after {
-			animation: release 0.3s ease-in calc(var(--delay) + 0.62s) backwards;
-		}
+	/* Sky above the ridge line, tall enough to run off the top of the page. */
+	.range__sky {
+		bottom: 0;
+		height: 300vh;
+		background:
+			radial-gradient(1.5px 1.5px at 12% 22%, var(--star) 99%, transparent),
+			radial-gradient(1px 1px at 31% 61%, var(--star) 99%, transparent),
+			radial-gradient(1.5px 1.5px at 47% 34%, var(--star) 99%, transparent),
+			radial-gradient(1px 1px at 58% 78%, var(--star) 99%, transparent),
+			radial-gradient(2px 2px at 71% 14%, var(--star) 99%, transparent),
+			radial-gradient(1px 1px at 83% 49%, var(--star) 99%, transparent),
+			radial-gradient(1.5px 1.5px at 94% 83%, var(--star) 99%, transparent),
+			radial-gradient(1px 1px at 5% 90%, var(--star) 99%, transparent),
+			linear-gradient(
+				to top,
+				var(--sky-horizon) calc(var(--range-h) * 0.12),
+				var(--sky-low) calc(var(--range-h) * 0.95),
+				var(--sky-top) calc(var(--range-h) * 2.3)
+			);
+		background-size:
+			560px 380px,
+			560px 380px,
+			560px 380px,
+			560px 380px,
+			560px 380px,
+			560px 380px,
+			560px 380px,
+			560px 380px,
+			100% 100%;
+		background-position: left bottom;
 	}
 
-	@keyframes lower {
-		from {
-			translate: 0 -260px;
-			opacity: 0;
-		}
-
-		25% {
-			opacity: 1;
-		}
+	.range__scene {
+		top: 0;
+		bottom: 0;
+		/* The back layers sink behind the snow as they drift. */
+		overflow: clip;
 	}
 
-	@keyframes release {
-		from {
-			scale: 1 1;
-		}
+	.range__back,
+	.range__front {
+		height: 100%;
+	}
+
+	.range__back {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+	}
+
+	.range__front {
+		bottom: 0;
+	}
+
+	.range__sun {
+		fill: var(--disc);
+	}
+
+	.rock-far {
+		fill: var(--rock-far);
+	}
+
+	.range__far .lit {
+		fill: var(--lit-far);
+	}
+
+	.rock-mid {
+		fill: var(--rock-mid);
+	}
+
+	.range__mid .lit {
+		fill: var(--lit-mid);
+	}
+
+	.range .snow {
+		fill: var(--bg);
+	}
+
+	.range .pines {
+		fill: var(--tree);
 	}
 
 	/* Now strip */
@@ -492,10 +519,8 @@
 		display: flex;
 		align-items: baseline;
 		gap: 16px;
-		margin-top: clamp(40px, 6vw, 72px);
 		padding: 18px 22px;
-		border-left: 8px solid var(--teal);
-		border-radius: 4px;
+		border-radius: 14px;
 		background: var(--surface);
 		color: var(--ink-2);
 	}
@@ -503,60 +528,46 @@
 	.now strong {
 		font-family: var(--font-display);
 		font-weight: 800;
-		font-size: 24px;
+		font-size: 17px;
 		line-height: 1;
-		text-transform: uppercase;
 		color: var(--ink);
 	}
 
-	/* Experience: a route with one stop per job. */
-	.voyage {
-		position: relative;
-	}
-
-	.voyage::before,
-	.voyage__fill {
-		content: "";
-		position: absolute;
-		left: 7px;
-		top: 8px;
-		bottom: 0;
-		width: 4px;
-		border-radius: 2px;
-	}
-
-	.voyage::before {
-		background: var(--line);
-	}
-
-	.voyage__fill {
-		background: var(--ink);
-		transform-origin: top;
-	}
-
+	/* Experience: one stage of the run per job. */
 	.job {
-		position: relative;
 		display: grid;
 		grid-template-columns: 230px minmax(0, 1fr);
 		gap: 16px 40px;
-		padding: 0 0 56px 44px;
+		padding-block: 44px;
+		border-top: 1.5px solid var(--line);
+	}
+
+	.job:first-child {
+		padding-top: 0;
+		border-top: 0;
 	}
 
 	.job:last-child {
 		padding-bottom: 0;
 	}
 
-	.job__node {
-		position: absolute;
-		left: 0;
-		top: 4px;
-		width: 18px;
-		height: 18px;
-		border: 3px solid var(--bg);
-		border-radius: 4px;
+	/* A piste marker: a numbered disc with a white rim. */
+	.job__marker {
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		margin: 5px 0 16px 5px;
+		border-radius: 50%;
 		background: var(--fill);
-		box-sizing: content-box;
-		translate: -3px 0;
+		color: var(--on);
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 14px;
+		line-height: 1;
+		box-shadow:
+			0 0 0 3px var(--surface),
+			0 0 0 5px var(--fill);
 	}
 
 	.job__period {
@@ -581,14 +592,15 @@
 	.job__figure strong {
 		align-self: flex-start;
 		margin-bottom: 8px;
-		padding: 2px 12px 4px;
-		border-radius: 4px;
+		padding: 8px 12px;
+		border-radius: 10px;
 		background: var(--fill);
 		color: var(--on);
 		font-family: var(--font-display);
 		font-weight: 900;
-		font-size: 52px;
+		font-size: 32px;
 		line-height: 1;
+		letter-spacing: -0.03em;
 	}
 
 	.job__body h3 {
@@ -605,7 +617,7 @@
 		margin-top: 14px;
 		padding-left: 20px;
 		max-width: 68ch;
-		list-style: square;
+		list-style: disc;
 		color: var(--ink-2);
 	}
 
@@ -623,7 +635,7 @@
 	.tags li {
 		padding: 3px 10px;
 		border: 1.5px solid var(--line);
-		border-radius: 4px;
+		border-radius: 8px;
 		font-size: 14px;
 		font-weight: 600;
 		color: var(--ink-2);
@@ -640,7 +652,7 @@
 		display: flex;
 		flex-direction: column;
 		overflow: hidden;
-		border-radius: 8px;
+		border-radius: 14px;
 		background: var(--surface);
 	}
 
@@ -669,7 +681,7 @@
 		width: calc(100% - 40px);
 		height: auto;
 		border-radius: 6px 6px 0 0;
-		box-shadow: 0 10px 24px rgb(12 47 58 / 0.35);
+		box-shadow: 0 10px 24px rgb(19 26 53 / 0.35);
 		transition: translate 0.25s ease-out;
 	}
 
@@ -683,9 +695,9 @@
 		bottom: 14px;
 		font-family: var(--font-display);
 		font-weight: 900;
-		font-size: 64px;
-		line-height: 0.9;
-		text-transform: uppercase;
+		font-size: 34px;
+		line-height: 1;
+		letter-spacing: -0.03em;
 	}
 
 	.work-card__body {
@@ -718,7 +730,7 @@
 	.work-card__links :is(a, button) {
 		padding: 10px 0;
 		text-decoration: underline;
-		text-decoration-color: var(--orange);
+		text-decoration-color: var(--glow);
 		text-decoration-thickness: 2px;
 		text-underline-offset: 4px;
 	}
@@ -751,7 +763,7 @@
 	}
 
 	.gallery::backdrop {
-		background: rgb(6 26 32 / 0.8);
+		background: rgb(11 16 39 / 0.8);
 		overflow: hidden;
 		overscroll-behavior: contain;
 	}
@@ -782,8 +794,8 @@
 	}
 
 	.gallery__controls button:hover {
-		background: var(--yellow);
-		color: var(--petrol);
+		background: var(--sun);
+		color: var(--night);
 	}
 
 	.gallery__track {
@@ -824,11 +836,12 @@
 		max-width: min(100%, 720px);
 	}
 
-	/* Skills: the stack, one container per layer. */
+	/* Skills: the stack as a mountain, one band per layer, wider towards the base. */
 	.layers {
 		display: flex;
 		flex-direction: column;
 		gap: 4px;
+		container-type: inline-size;
 	}
 
 	.layer {
@@ -836,43 +849,30 @@
 		grid-template-columns: 250px minmax(0, 1fr);
 		align-items: center;
 		gap: 12px 28px;
-		padding: 22px 24px;
-		border-radius: 5px;
-		border-block: 8px solid color-mix(in srgb, var(--fill), black 22%);
+		padding: 24px;
+		border-radius: 10px;
+		background: var(--fill);
 		color: var(--on);
-		background-color: var(--fill);
-		background-image: repeating-linear-gradient(
-			90deg,
-			transparent 0 9px,
-			rgb(0 0 0 / 0.14) 9px 11px,
-			transparent 11px 18px,
-			rgb(255 255 255 / 0.16) 18px 20px
-		);
 		scroll-margin-top: 24px;
 	}
 
-	.layer:target {
-		outline: 4px solid var(--ink);
-		outline-offset: 3px;
-	}
-
-	.layer__plate {
-		justify-self: start;
-		padding: 6px 16px 10px;
-		border-radius: 3px;
-		background: var(--fill);
+	/* The outline would be cut off by the slanted clip, so mark the target inside the band. */
+	.layer:target .layer__plate h3 {
+		text-decoration: underline;
+		text-decoration-thickness: 4px;
+		text-underline-offset: 6px;
 	}
 
 	.layer__plate h3 {
 		font-family: var(--font-display);
 		font-weight: 800;
-		font-size: 44px;
-		line-height: 1;
-		letter-spacing: 0.02em;
-		text-transform: uppercase;
+		font-size: 26px;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
 	}
 
 	.layer__plate p {
+		margin-top: 4px;
 		font-size: 15px;
 		font-weight: 600;
 		line-height: 1.35;
@@ -886,10 +886,47 @@
 
 	.layer__items li {
 		padding: 6px 14px;
-		border-radius: 4px;
+		border-radius: 8px;
 		background: var(--chip);
 		font-weight: 700;
 		font-size: 16px;
+	}
+
+	@media (min-width: 861px) {
+		/* The summit, sitting on the top band. */
+		.layers::before {
+			content: "";
+			align-self: center;
+			width: 68%;
+			height: 104px;
+			margin-bottom: -4px;
+			/* Snow on the summit: a paler cut of the top band. */
+			background: color-mix(in srgb, var(--sun), white 55%);
+			clip-path: polygon(
+				0 100%,
+				21% 52%,
+				29% 66%,
+				47% 0,
+				58% 44%,
+				66% 30%,
+				82% 72%,
+				88% 64%,
+				100% 100%
+			);
+		}
+
+		.layer {
+			--slant: 4cqi;
+			margin-inline: calc(var(--step) * var(--slant));
+			padding-inline: calc(var(--slant) + 20px);
+			border-radius: 0;
+			clip-path: polygon(
+				var(--slant) 0,
+				calc(100% - var(--slant)) 0,
+				100% 100%,
+				0 100%
+			);
+		}
 	}
 
 	.across {
@@ -910,15 +947,14 @@
 
 	.across__group {
 		padding-top: 14px;
-		border-top: 4px solid var(--ink);
+		border-top: 3px solid var(--ink);
 	}
 
 	.across__group h4 {
 		font-family: var(--font-display);
 		font-weight: 800;
-		font-size: 28px;
-		line-height: 1;
-		text-transform: uppercase;
+		font-size: 19px;
+		line-height: 1.1;
 	}
 
 	.across__group .tags {
@@ -933,7 +969,7 @@
 	}
 
 	.facts h2 {
-		font-size: clamp(36px, 4.5vw, 52px);
+		font-size: clamp(24px, 3vw, 32px);
 	}
 
 	.facts__list {
@@ -959,28 +995,51 @@
 		gap: 16px;
 	}
 
-	/* Contact */
+	/* Contact: the valley, under the treeline. */
 	.contact {
-		margin-top: clamp(72px, 10vw, 128px);
+		position: relative;
+		z-index: 1;
+		margin-top: clamp(120px, 14vw, 176px);
 		padding: clamp(28px, 5vw, 56px);
-		border-radius: 8px;
-		border-block: 10px solid color-mix(in srgb, var(--yellow), black 22%);
-		background: var(--yellow);
-		color: var(--petrol);
+		border-radius: 0 0 14px 14px;
+		background: var(--pine);
+		color: #ffffff;
+	}
+
+	.contact__pines {
+		position: absolute;
+		left: 0;
+		bottom: calc(100% - 1px);
+		width: 100%;
+		height: 56px;
+		fill: var(--pine);
 	}
 
 	.contact h2 {
-		font-size: clamp(52px, 8vw, 104px);
+		font-size: clamp(30px, 5vw, 60px);
 	}
 
 	.contact p {
-		margin-top: 12px;
+		margin-top: 14px;
 		font-size: 19px;
 		font-weight: 500;
 	}
 
 	.contact a {
-		text-decoration-color: var(--petrol);
+		text-decoration-color: var(--sun);
+	}
+
+	.contact a:hover {
+		text-decoration-color: currentColor;
+	}
+
+	.contact :focus-visible {
+		outline-color: #ffffff;
+	}
+
+	.contact ::selection {
+		background: var(--sun);
+		color: var(--night);
 	}
 
 	.contact__email {
@@ -1010,16 +1069,175 @@
 		font-size: 14px;
 	}
 
-	/* Scroll progress ship. Decorative, so it only exists where scroll-driven animation does. */
-	.tide {
+	/*
+	 * The run. Without scroll-driven animation (or with reduced motion) it is a
+	 * still picture: the whole track, with the rider waiting at the top.
+	 */
+	.run {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: var(--run-left);
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: var(--lane);
+		padding-block: 30px 14px;
+		pointer-events: none;
+	}
+
+	.run__summit {
+		flex: none;
+		margin-bottom: 10px;
+	}
+
+	.run__peak {
+		fill: var(--ink);
+	}
+
+	.run__cap {
+		fill: var(--glow);
+	}
+
+	.run__course {
+		position: relative;
+		flex: 1;
+		width: 100%;
+		container-type: size;
+	}
+
+	/* The track starts and ends where the middle of the board does. */
+	.run__reveal {
+		position: absolute;
+		inset: calc(var(--rider) * 0.82) 0 calc(var(--rider) * 0.18);
+		overflow: clip;
+	}
+
+	.run__track {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		fill: none;
+		stroke: color-mix(in srgb, var(--ink), transparent 68%);
+		stroke-width: 3;
+		stroke-linecap: round;
+	}
+
+	.run__track path {
+		vector-effect: non-scaling-stroke;
+	}
+
+	.run__track--narrow {
 		display: none;
 	}
 
-	@media (max-width: 860px) {
-		.hero {
-			grid-template-columns: minmax(0, 1fr);
-		}
+	/*
+	 * A carrier as tall as the rider's whole travel, with the rider hanging off its
+	 * bottom edge. Raised by its own height the rider sits at the top of the run;
+	 * sliding it back down is the descent, in plain percentages like the track.
+	 */
+	.run__y {
+		position: absolute;
+		inset: 0 0 var(--rider);
+		translate: 0 -100%;
+		pointer-events: none;
+	}
 
+	.run__rider {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: var(--rider);
+		height: var(--rider);
+		translate: calc(20cqw - 50%) 0;
+		/* Lean from the middle of the board. */
+		transform-origin: 50% 82%;
+		pointer-events: auto;
+		cursor: pointer;
+	}
+
+	.run__rider svg {
+		display: block;
+		overflow: visible;
+	}
+
+	.rider__board {
+		fill: var(--glow);
+	}
+
+	.rider__legs,
+	.rider__arms {
+		fill: none;
+		stroke-linecap: round;
+		stroke-width: 4.5;
+	}
+
+	.rider__legs,
+	.rider__helmet {
+		stroke: var(--ink);
+	}
+
+	.rider__helmet {
+		fill: var(--ink);
+		stroke-width: 0;
+	}
+
+	.rider__arms {
+		stroke: var(--ice);
+	}
+
+	.rider__jacket {
+		fill: var(--ice);
+	}
+
+	.rider__goggles {
+		fill: var(--sun);
+	}
+
+	/* The lift: a cable up the middle of the lane and a chair for the rider. Shown on the way up. */
+	.run__cable {
+		position: absolute;
+		inset: 0 calc(50% - 7px);
+		/* The cable, with a crossbar for a tower every so often. */
+		background:
+			linear-gradient(var(--ink) 0 0) center / 2px 100% no-repeat,
+			linear-gradient(var(--ink) 3px, transparent 3px) center top / 14px 160px
+			repeat-y;
+		opacity: 0;
+	}
+
+	.rider__lift {
+		fill: none;
+		stroke: var(--ink);
+		stroke-width: 3;
+		stroke-linecap: round;
+		opacity: 0;
+	}
+
+	.rider__grip {
+		fill: var(--ink);
+		stroke: none;
+	}
+
+	.snowfall {
+		display: none;
+	}
+
+	/* Only shown while it is counting. */
+	.run__altitude {
+		display: none;
+	}
+
+	@media (min-width: 1200px) {
+		/* Room to pull the range up behind the hero, peaks beside the text. */
+		.range {
+			margin-top: calc(var(--range-h) * -0.6);
+		}
+	}
+
+	@media (max-width: 860px) {
 		.job {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -1035,12 +1253,27 @@
 		.job__figure strong {
 			flex: none;
 			margin-bottom: 0;
-			font-size: 40px;
+			font-size: 26px;
 		}
 
 		.layer {
 			grid-template-columns: minmax(0, 1fr);
 			padding: 18px 16px;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.run__track--wide {
+			display: none;
+		}
+
+		.run__track--narrow {
+			display: block;
+		}
+
+		.run__summit {
+			width: 24px;
+			height: 21px;
 		}
 	}
 
@@ -1060,78 +1293,296 @@
 		}
 
 		.site-nav a {
-			padding: 12px 8px;
+			padding: 12px 5px;
+			font-size: 15px;
+		}
+
+		.theme-toggle {
+			margin-left: 2px;
 		}
 	}
 }
 
 /* Scroll-driven motion: all of it follows the reader's own scrolling. */
 @media (prefers-reduced-motion: no-preference) {
+	/*
+	 * Falling snow: three sheets of flakes at different sizes and speeds, behind
+	 * the content. Each sheet is one tile taller than the screen and loops by
+	 * exactly one tile, so the loop has no seam. The header button turns it off.
+	 */
+	.snow-toggle {
+		display: grid;
+	}
+
+	:root:not([data-snow="off"]) .snowfall {
+		position: fixed;
+		inset: 0 -24px;
+		z-index: 0;
+		display: block;
+		overflow: clip;
+		pointer-events: none;
+		animation: sway 6s ease-in-out infinite alternate;
+	}
+
+	.snowfall i {
+		--dot: var(--flake) 0 66%, var(--flake-rim) 67% 99%, transparent;
+		position: absolute;
+		inset: calc(-1 * var(--tile)) 0 0;
+		background-size: var(--tile-w) var(--tile);
+		animation: snowfall var(--fall) linear infinite;
+	}
+
+	.snowfall i:nth-child(1) {
+		--tile: 520px;
+		--tile-w: 430px;
+		--fall: 11s;
+		background-image:
+			radial-gradient(circle 3px at 12% 8%, var(--dot)),
+			radial-gradient(circle 2.5px at 38% 31%, var(--dot)),
+			radial-gradient(circle 3px at 71% 19%, var(--dot)),
+			radial-gradient(circle 2.5px at 88% 57%, var(--dot)),
+			radial-gradient(circle 3px at 27% 68%, var(--dot)),
+			radial-gradient(circle 2.5px at 56% 88%, var(--dot));
+	}
+
+	.snowfall i:nth-child(2) {
+		--tile: 410px;
+		--tile-w: 330px;
+		--fall: 17s;
+		opacity: 0.8;
+		background-image:
+			radial-gradient(circle 2px at 8% 42%, var(--dot)),
+			radial-gradient(circle 1.5px at 29% 12%, var(--dot)),
+			radial-gradient(circle 2px at 47% 73%, var(--dot)),
+			radial-gradient(circle 1.5px at 66% 36%, var(--dot)),
+			radial-gradient(circle 2px at 83% 91%, var(--dot)),
+			radial-gradient(circle 1.5px at 94% 5%, var(--dot));
+	}
+
+	.snowfall i:nth-child(3) {
+		--tile: 300px;
+		--tile-w: 250px;
+		--fall: 26s;
+		opacity: 0.6;
+		background-image:
+			radial-gradient(circle 1.2px at 16% 77%, var(--dot)),
+			radial-gradient(circle 1px at 35% 24%, var(--dot)),
+			radial-gradient(circle 1.2px at 59% 51%, var(--dot)),
+			radial-gradient(circle 1px at 78% 9%, var(--dot)),
+			radial-gradient(circle 1.2px at 91% 66%, var(--dot));
+	}
+
+	/* The rider throws a spin when clicked. */
+	.run__rider.is-spinning svg {
+		transform-origin: 50% 50%;
+		animation: spin 0.7s cubic-bezier(0.3, 0.1, 0.3, 1);
+	}
+
 	@supports ((animation-timeline: view()) and (animation-range: entry)) {
 		/*
-		 * The timelines go through custom properties on purpose: the CSS minifier
+		 * The timeline goes through a custom property on purpose: the CSS minifier
 		 * otherwise folds `animation-timeline` into the `animation` shorthand,
 		 * which browsers reject, and every scroll animation silently dies in production.
 		 */
 		:root {
-			--view-timeline: view();
 			--page-timeline: scroll(root);
 		}
 
-		/* The route fills in as each job passes the middle of the screen. */
-		.voyage__fill {
-			animation: draw-route linear both;
-			animation-timeline: var(--view-timeline);
-			animation-range: entry 50% exit 50%;
+		/* Parallax: the further away, the slower it leaves. */
+		.range__sun,
+		.range__far,
+		.range__mid {
+			animation: drift linear both;
+			animation-timeline: var(--page-timeline);
+			animation-range: 0px 900px;
 		}
 
-		/* Each layer slides in from the side and lands in the stack. */
-		.layer {
-			animation: shunt linear both;
-			animation-timeline: var(--view-timeline);
-			animation-range: entry 0% entry 110%;
+		.range__sun {
+			--drift: 150px;
 		}
 
-		.tide {
-			position: fixed;
-			inset: auto 0 0;
-			z-index: 5;
-			display: block;
-			height: 33px;
-			border-bottom: 3px solid var(--teal);
-			pointer-events: none;
-			container-type: inline-size;
+		.range__far {
+			--drift: 84px;
 		}
 
-		.tide__ship {
-			display: block;
-			animation: sail linear both;
+		.range__mid {
+			--drift: 36px;
+		}
+
+		/* The rider goes down the lane with the page… */
+		.run__y {
+			animation: descend linear both;
 			animation-timeline: var(--page-timeline);
 		}
 
-		.tide__hull,
-		.tide__bridge {
-			fill: var(--ink);
-			stroke: var(--bg);
-			stroke-width: 1;
+		/* …carving one half turn per iteration, leaning into each… */
+		.run__rider {
+			animation:
+				weave cubic-bezier(0.37, 0, 0.63, 1) calc(var(--turns) * 2) alternate
+				both,
+				lean linear var(--turns) both;
+			animation-timeline: var(--page-timeline);
+		}
+
+		/*
+		 * …and the track appears behind the board. The window slides down while the
+		 * drawing inside slides back up, so the line itself never moves.
+		 */
+		/*
+		 * Scrolling back up, the rider takes the lift: the carving eases out to a
+		 * straight line up the cable, and the chair fades in around them.
+		 */
+		.run {
+			transition: --carve 0.45s ease-in-out;
+		}
+
+		.run[data-dir="up"] {
+			--carve: 0;
+		}
+
+		.run__cable,
+		.rider__lift {
+			transition: opacity 0.3s ease-out;
+		}
+
+		.run[data-dir="up"] .run__cable {
+			opacity: 0.45;
+		}
+
+		.run[data-dir="up"] .rider__lift {
+			opacity: 1;
+		}
+
+		.run__reveal {
+			animation: uncover linear both;
+			animation-timeline: var(--page-timeline);
+		}
+
+		.run__track {
+			animation: hold linear both;
+			animation-timeline: var(--page-timeline);
+		}
+
+		/* Altimeter: Zugspitze at the top of the page, Hamburg at the bottom. */
+		.run__altitude {
+			position: sticky;
+			bottom: 14px;
+			display: block;
+			flex: none;
+			margin-top: 12px;
+			padding: 5px 7px;
+			border-radius: 8px;
+			background: var(--ink);
+			color: var(--bg);
+			font-size: 12px;
+			font-weight: 700;
+			font-variant-numeric: tabular-nums;
+			line-height: 1;
+			white-space: nowrap;
+			counter-reset: altitude var(--altitude);
+			animation: lose-height linear both;
+			animation-timeline: var(--page-timeline);
+		}
+
+		.run__altitude::after {
+			content: counter(altitude) " m";
+		}
+
+		@media (max-width: 640px) {
+			.run__altitude {
+				display: none;
+			}
 		}
 	}
 }
 
-@keyframes draw-route {
-	from {
-		scale: 1 0;
-	}
-}
-
-@keyframes shunt {
-	from {
-		translate: var(--from) 0;
-	}
-}
-
-@keyframes sail {
+@keyframes drift {
 	to {
-		translate: calc(100cqw - 100%) 0;
+		translate: 0 var(--drift);
+	}
+}
+
+@keyframes descend {
+	from {
+		translate: 0 -100%;
+	}
+
+	to {
+		translate: 0 0;
+	}
+}
+
+/* Side to side across the lane, 30cqw either way from its middle. */
+@keyframes weave {
+	from {
+		translate: calc(50cqw - 50% - var(--carve) * 30cqw) 0;
+	}
+
+	to {
+		translate: calc(50cqw - 50% + var(--carve) * 30cqw) 0;
+	}
+}
+
+/* The lean follows the slope of the track: upright at the edges, furthest over mid-turn. */
+@keyframes lean {
+	0%,
+	50%,
+	100% {
+		rotate: 0deg;
+		animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1);
+	}
+
+	25% {
+		rotate: calc(var(--carve) * 24deg);
+		animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);
+	}
+
+	75% {
+		rotate: calc(var(--carve) * -24deg);
+		animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);
+	}
+}
+
+@keyframes snowfall {
+	to {
+		translate: 0 var(--tile);
+	}
+}
+
+@keyframes sway {
+	from {
+		translate: -14px 0;
+	}
+
+	to {
+		translate: 14px 0;
+	}
+}
+
+@keyframes uncover {
+	from {
+		translate: 0 -100%;
+	}
+}
+
+@keyframes hold {
+	from {
+		translate: 0 100%;
+	}
+}
+
+@keyframes lose-height {
+	to {
+		--altitude: 6;
+	}
+}
+
+@keyframes spin {
+	50% {
+		translate: 0 -10px;
+	}
+
+	to {
+		rotate: 360deg;
 	}
 }

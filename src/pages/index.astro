@@ -1,11 +1,13 @@
 ---
 import Experience from "../components/Experience.astro";
 import Hero from "../components/Hero.astro";
+import Snowfall from "../components/Snowfall.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import Skills from "../components/Skills.astro";
 import Work from "../components/Work.astro";
 import { basics, description } from "../data/resume";
+import Run from "../components/Run.astro";
 import MainLayout from "../layouts/main.astro";
 
 const pageTitle = `${basics.name} — ${basics.headline}`;
@@ -37,5 +39,7 @@ const jsonLd: Record<string, unknown> = {
 			<Skills />
 		</main>
 		<SiteFooter />
+		<Run />
+		<Snowfall />
 	</div>
 </MainLayout>

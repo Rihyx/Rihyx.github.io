@@ -4,7 +4,7 @@ import SectionHeading from "./SectionHeading.astro";
 ---
 
 <section id="skills" class="section">
-	<SectionHeading note="Full stack, drawn as one: the browser on top, infrastructure at the bottom.">
+	<SectionHeading note="Full stack, drawn as a mountain: the interface at the summit, infrastructure at the base.">
 		Skills
 	</SectionHeading>
 
@@ -14,7 +14,7 @@ import SectionHeading from "./SectionHeading.astro";
 				<article
 					id={`layer-${layer.id}`}
 					class={`layer tone-${layer.tone}`}
-					style={`--from: ${i % 2 === 0 ? "-7%" : "7%"}`}
+					style={`--step: ${stack.length - 1 - i}`}
 				>
 					<header class="layer__plate">
 						<h3>{layer.title}</h3>

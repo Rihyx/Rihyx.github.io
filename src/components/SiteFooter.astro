@@ -3,11 +3,22 @@ import { basics } from "../data/resume";
 
 const built = new Date();
 const updated = built.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+/** The treeline above the valley: pines of uneven height, the same on every build. */
+const pines = Array.from({ length: 48 }, (_, i) => {
+	const x = i * 25 + ((i * 37) % 11);
+	const h = 22 + ((i * 53) % 30);
+	const w = 9 + h / 5;
+	return `M${x - w} 60L${x} ${60 - h}L${x + w} 60z`;
+}).join("");
 ---
 
 <footer id="contact" class="contact">
+	<svg class="contact__pines" viewBox="0 0 1200 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+		<path d={pines}></path>
+	</svg>
 	<h2>Need something shipped?</h2>
-	<p>I’m in {basics.location}. Email is the fastest way to reach me.</p>
+	<p>I’m in {basics.location}, six metres above sea level. Email is the fastest way to reach me.</p>
 	<a class="contact__email" href={`mailto:${basics.email}`}>{basics.email}</a>
 	<div class="contact__links">
 		<a href={basics.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -18,17 +29,3 @@ const updated = built.toLocaleDateString("en-US", { month: "long", year: "numeri
 		© {built.getFullYear()} {basics.name}. Last updated {updated}.
 	</p>
 </footer>
-
-<!-- Scroll progress: the ship crosses the page as you read. Shown only where scroll-driven animation runs. -->
-<div class="tide" aria-hidden="true">
-	<svg class="tide__ship" viewBox="0 0 76 30" width="76" height="30">
-		<rect class="tide__bridge" x="6" y="5" width="9" height="15"></rect>
-		<rect x="18" y="12" width="11" height="8" fill="#f9be2e"></rect>
-		<rect x="30" y="12" width="11" height="8" fill="#ff6a3d"></rect>
-		<rect x="42" y="12" width="11" height="8" fill="#2db5a9"></rect>
-		<rect x="54" y="12" width="11" height="8" fill="#f9be2e"></rect>
-		<rect x="24" y="4" width="11" height="8" fill="#2db5a9"></rect>
-		<rect x="36" y="4" width="11" height="8" fill="#ff6a3d"></rect>
-		<path class="tide__hull" d="M1 20h74l-7 9H7z"></path>
-	</svg>
-</div>

@@ -2,7 +2,7 @@
  * Site content. Mirrors Richard Kenigs' CV (no phone number on the page).
  */
 
-/** Index into the four container colours: 1 yellow, 2 orange, 3 teal, 4 blue. */
+/** Index into the four mountain colours, summit to base: 1 sun, 2 alpenglow, 3 glacier, 4 pine. */
 export type Tone = 1 | 2 | 3 | 4;
 
 export interface ExperienceItem {
@@ -20,14 +20,12 @@ export interface ExperienceItem {
 	tags: string[];
 }
 
-/** One layer of the stack, listed top (browser) to bottom (infrastructure). */
+/** One layer of the stack, listed summit (browser) to base (infrastructure). */
 export interface StackLayer {
 	id: string;
 	title: string;
 	about: string;
 	tone: Tone;
-	/** The two or three tools named on the hero container. */
-	headline: string;
 	items: string[];
 }
 
@@ -192,7 +190,6 @@ export const stack: StackLayer[] = [
 		title: "Interface",
 		about: "What people see and click.",
 		tone: 1,
-		headline: "React, Next.js, Tailwind",
 		items: [
 			"React",
 			"Next.js",
@@ -212,7 +209,6 @@ export const stack: StackLayer[] = [
 		title: "Services",
 		about: "APIs, queues, and business logic.",
 		tone: 2,
-		headline: "Node.js, TypeScript, NestJS",
 		items: [
 			"Node.js",
 			"TypeScript",
@@ -231,7 +227,6 @@ export const stack: StackLayer[] = [
 		title: "Data",
 		about: "Where state lives.",
 		tone: 3,
-		headline: "PostgreSQL, MongoDB, DynamoDB",
 		items: ["PostgreSQL", "Drizzle", "MongoDB", "Mongoose", "DynamoDB"],
 	},
 	{
@@ -239,7 +234,6 @@ export const stack: StackLayer[] = [
 		title: "Cloud",
 		about: "How it runs and gets released.",
 		tone: 4,
-		headline: "AWS CDK, Docker, Kubernetes",
 		items: [
 			"AWS CDK",
 			"Lambda",

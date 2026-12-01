@@ -1,7 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import portrait from "../assets/richard.jpg";
-import { basics, now, stack, summary, tagline } from "../data/resume";
+import { basics, now, summary, tagline } from "../data/resume";
+import Range from "./Range.astro";
 
 const [firstName, lastName] = basics.name.split(" ");
 ---
@@ -33,26 +34,9 @@ const [firstName, lastName] = basics.name.split(" ");
 			<a href={basics.cv} class="btn" download>Download CV</a>
 		</div>
 	</div>
-
-	<div class="yard">
-		<p class="yard__note">My stack, top to bottom. Pick a layer.</p>
-		<ul class="yard__stack">
-			{
-				stack.map((layer, i) => (
-					<li style={`--order: ${stack.length - 1 - i}`}>
-						<a class={`box tone-${layer.tone}`} href={`#layer-${layer.id}`}>
-							<span class="box__plate">
-								<span class="box__name">{layer.title}</span>
-								<span class="box__tools">{layer.headline}</span>
-							</span>
-						</a>
-					</li>
-				))
-			}
-		</ul>
-		<div class="yard__quay" aria-hidden="true"></div>
-	</div>
 </section>
+
+<Range />
 
 <p class="now">
 	<strong>Now</strong>

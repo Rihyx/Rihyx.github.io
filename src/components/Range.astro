@@ -1,0 +1,52 @@
+---
+/**
+ * The mountain range under the hero. Purely decorative.
+ * The back layers drift at different speeds on scroll; the front snowfield
+ * is the page colour, so everything after the hero sits on the snow.
+ */
+---
+
+<div class="range" aria-hidden="true">
+	<div class="range__sky"></div>
+	<div class="range__scene">
+		<svg class="range__back" viewBox="0 -80 1440 480" preserveAspectRatio="xMidYMax slice">
+			<circle class="range__sun" cx="884" cy="20" r="46"></circle>
+
+			<g class="range__far">
+				<path
+					class="rock-far"
+					d="M0 400V292l96-44 78 36 92-70 70 48 88-34 98 62 96-52 84 32 106-112 58 40 112-238 96 214 62-38 88 76 84-34 78 44 54-24v296z"
+				></path>
+				<!-- Faces that catch the light. -->
+				<path class="lit" d="M978-40l96 214-30 2-26-70-16 34-20-74-14 30z"></path>
+				<path class="lit" d="M808 158l58 40-20 8-16-18-10 16z"></path>
+				<path class="lit" d="M266 214l70 48-24 2-18-20-12 14z"></path>
+				<path class="lit" d="M1136 136l88 76-30-4-22-26-12 16z"></path>
+			</g>
+
+			<g class="range__mid">
+				<path
+					class="rock-mid"
+					d="M0 400V336l110-34 104 38 122-74 112 62 108-30 124 46 138-56 112 40 84-34 122-108 114 96 80-34 110 52v100z"
+				></path>
+				<path class="lit" d="M1136 186l114 96-36-4-28-30-16 20-18-36-14 16z"></path>
+				<path class="lit" d="M336 266l112 62-34 2-28-24-16 16z"></path>
+			</g>
+		</svg>
+	</div>
+
+	<svg class="range__front" viewBox="0 -80 1440 480" preserveAspectRatio="xMidYMax slice">
+		<path
+			class="snow"
+			d="M0 400v-46c190-24 372 20 620 6s430-30 620-8c96 12 150 6 200-2v50z"
+		></path>
+		<g class="pines">
+			<path d="M118 352l13-34 13 34zM121 334l10-26 10 26z"></path>
+			<path d="M150 356l10-26 10 26zM153 342l7-19 7 19z"></path>
+			<path d="M412 366l12-32 12 32zM415 349l9-24 9 24z"></path>
+			<path d="M1262 356l14-38 14 38zM1265 336l11-29 11 29z"></path>
+			<path d="M1296 360l11-29 11 29zM1299 344l8-21 8 21z"></path>
+			<path d="M1330 358l9-24 9 24zM1332 345l7-18 7 18z"></path>
+		</g>
+	</svg>
+</div>
