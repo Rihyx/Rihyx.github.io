@@ -23,6 +23,13 @@ const absolutePageUrl = canonicalURL.href;
 	<head>
 		<meta charset="utf-8" />
 		<meta name="color-scheme" content="light dark" />
+		<!-- Apply a saved theme override before first paint. No stored value means "follow the system". -->
+		<script is:inline>
+			try {
+				document.querySelector('meta[name="color-scheme"]').content =
+					localStorage.getItem("color-scheme") ?? "light dark";
+			} catch {}
+		</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		{metaDescription && <meta name="description" content={metaDescription} />}

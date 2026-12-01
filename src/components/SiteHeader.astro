@@ -11,5 +11,50 @@ import { basics } from "../data/resume";
 		<a href="#work">Work</a>
 		<a href="#skills">Skills</a>
 		<a href="#contact">Contact</a>
+		<button type="button" class="theme-toggle" data-theme-toggle>
+			<span class="theme-toggle__to-dark">
+				<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+				<span class="sr-only">Switch to dark theme</span>
+			</span>
+			<span class="theme-toggle__to-light">
+				<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+				<span class="sr-only">Switch to light theme</span>
+			</span>
+		</button>
 	</nav>
 </header>
+
+<script>
+	const KEY = "color-scheme";
+	const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+	const systemDark = matchMedia("(prefers-color-scheme: dark)");
+
+	const read = () => {
+		try {
+			return localStorage.getItem(KEY);
+		} catch {
+			return null;
+		}
+	};
+
+	document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+		if (!meta) return;
+		const system = systemDark.matches ? "dark" : "light";
+		const shown = meta.content === "light" || meta.content === "dark" ? meta.content : system;
+		const target = shown === "dark" ? "light" : "dark";
+		// Going back to what the system already shows is an undo: forget the override.
+		const pinned = target === system ? null : target;
+		meta.content = pinned ?? "light dark";
+		try {
+			if (pinned) localStorage.setItem(KEY, pinned);
+			else localStorage.removeItem(KEY);
+		} catch {
+			/* storage unavailable: the theme still applies for this visit */
+		}
+	});
+
+	// Keep other open tabs in step.
+	window.addEventListener("storage", (event) => {
+		if (meta && (event.key === KEY || event.key === null)) meta.content = read() ?? "light dark";
+	});
+</script>

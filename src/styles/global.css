@@ -13,6 +13,15 @@
 :root {
 	color-scheme: light dark;
 
+	/* The theme button pins a scheme by rewriting the <meta>; mirror it here so CSS follows. */
+	&:has(> head > meta[name="color-scheme"][content="dark"]) {
+		color-scheme: dark;
+	}
+
+	&:has(> head > meta[name="color-scheme"][content="light"]) {
+		color-scheme: light;
+	}
+
 	/* Ground and ink swap between themes; the container colours stay fixed. */
 	--petrol: #0c2f3a;
 	--fog: #eaf0ee;
@@ -190,8 +199,8 @@
 	.site-nav {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 0 4px;
-		margin-right: -12px;
 	}
 
 	.site-nav a {
@@ -202,6 +211,48 @@
 
 	.site-nav a:hover {
 		text-decoration-color: var(--orange);
+	}
+
+	.theme-toggle {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		margin-left: 4px;
+		border: 2px solid var(--ink);
+		border-radius: 8px;
+	}
+
+	.theme-toggle:hover {
+		background: var(--yellow);
+		color: var(--petrol);
+	}
+
+	/* Both options are in the markup; show the one that leads away from the scheme on screen. */
+	.theme-toggle__to-light {
+		display: none;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root:has(> head > meta[name="color-scheme"][content="light dark"]) {
+			.theme-toggle__to-light {
+				display: block;
+			}
+
+			.theme-toggle__to-dark {
+				display: none;
+			}
+		}
+	}
+
+	:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+		.theme-toggle__to-light {
+			display: block;
+		}
+
+		.theme-toggle__to-dark {
+			display: none;
+		}
 	}
 
 	/* Hero */
@@ -1017,17 +1068,27 @@
 /* Scroll-driven motion: all of it follows the reader's own scrolling. */
 @media (prefers-reduced-motion: no-preference) {
 	@supports ((animation-timeline: view()) and (animation-range: entry)) {
+		/*
+		 * The timelines go through custom properties on purpose: the CSS minifier
+		 * otherwise folds `animation-timeline` into the `animation` shorthand,
+		 * which browsers reject, and every scroll animation silently dies in production.
+		 */
+		:root {
+			--view-timeline: view();
+			--page-timeline: scroll(root);
+		}
+
 		/* The route fills in as each job passes the middle of the screen. */
 		.voyage__fill {
 			animation: draw-route linear both;
-			animation-timeline: view();
+			animation-timeline: var(--view-timeline);
 			animation-range: entry 50% exit 50%;
 		}
 
 		/* Each layer slides in from the side and lands in the stack. */
 		.layer {
 			animation: shunt linear both;
-			animation-timeline: view();
+			animation-timeline: var(--view-timeline);
 			animation-range: entry 0% entry 110%;
 		}
 
@@ -1045,7 +1106,7 @@
 		.tide__ship {
 			display: block;
 			animation: sail linear both;
-			animation-timeline: scroll(root);
+			animation-timeline: var(--page-timeline);
 		}
 
 		.tide__hull,
