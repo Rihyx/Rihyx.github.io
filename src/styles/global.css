@@ -1133,15 +1133,22 @@
 		display: none;
 	}
 
+	/*
+	 * A carrier as tall as the rider's whole travel, with the rider hanging off its
+	 * bottom edge. Raised by its own height the rider sits at the top of the run;
+	 * sliding it back down is the descent, in plain percentages like the track.
+	 */
 	.run__y {
 		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: var(--rider);
+		inset: 0 0 var(--rider);
+		translate: 0 -100%;
+		pointer-events: none;
 	}
 
 	.run__rider {
+		position: absolute;
+		top: 100%;
+		left: 0;
 		width: var(--rider);
 		height: var(--rider);
 		translate: calc(20cqw - 50%) 0;
@@ -1496,8 +1503,12 @@
 }
 
 @keyframes descend {
+	from {
+		translate: 0 -100%;
+	}
+
 	to {
-		translate: 0 calc(100cqh - 100%);
+		translate: 0 0;
 	}
 }
 
