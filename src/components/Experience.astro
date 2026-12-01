@@ -4,47 +4,45 @@ import SectionHeading from "./SectionHeading.astro";
 ---
 
 <section id="experience" class="section">
-	<SectionHeading note="Four companies since 2015, newest first.">Experience</SectionHeading>
-	<div class="voyage">
-		<div class="voyage__fill" aria-hidden="true"></div>
-		<ol class="voyage__list">
-			{
-				experience.map((job) => (
-					<li class={`job tone-${job.tone}`}>
-						<div class="job__meta">
-							<span class="job__node" aria-hidden="true" />
-							<p class="job__period">{job.period}</p>
-							<p class="job__location">{job.location}</p>
-							<p class="job__figure">
-								<strong>{job.figure.value}</strong>
-								<span>{job.figure.label}</span>
-							</p>
-						</div>
-						<div class="job__body">
-							<h3>
-								{job.role},{" "}
-								{job.url ? (
-									<a href={job.url} target="_blank" rel="noopener noreferrer">
-										{job.company}
-									</a>
-								) : (
-									job.company
-								)}
-							</h3>
-							<ul class="job__highlights">
-								{job.highlights.map((line) => (
-									<li>{line}</li>
-								))}
-							</ul>
-							<ul class="tags" aria-label="Technologies">
-								{job.tags.map((tag) => (
-									<li>{tag}</li>
-								))}
-							</ul>
-						</div>
-					</li>
-				))
-			}
-		</ol>
-	</div>
+	<SectionHeading note="Four companies since 2015, newest first. The markers count down to where I started.">Experience</SectionHeading>
+	<ol class="jobs">
+		{
+			experience.map((job, i) => (
+				<li class={`job tone-${job.tone}`}>
+					<div class="job__meta">
+						{/* Piste markers count down towards the valley. */}
+						<span class="job__marker" aria-hidden="true">{experience.length - i}</span>
+						<p class="job__period">{job.period}</p>
+						<p class="job__location">{job.location}</p>
+						<p class="job__figure">
+							<strong>{job.figure.value}</strong>
+							<span>{job.figure.label}</span>
+						</p>
+					</div>
+					<div class="job__body">
+						<h3>
+							{job.role},{" "}
+							{job.url ? (
+								<a href={job.url} target="_blank" rel="noopener noreferrer">
+									{job.company}
+								</a>
+							) : (
+								job.company
+							)}
+						</h3>
+						<ul class="job__highlights">
+							{job.highlights.map((line) => (
+								<li>{line}</li>
+							))}
+						</ul>
+						<ul class="tags" aria-label="Technologies">
+							{job.tags.map((tag) => (
+								<li>{tag}</li>
+							))}
+						</ul>
+					</div>
+				</li>
+			))
+		}
+	</ol>
 </section>

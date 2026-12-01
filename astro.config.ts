@@ -30,13 +30,13 @@ export default defineConfig({
 	// Astro generates metric-matched fallback faces, so the swap to the web font doesn't shift layout.
 	fonts: [
 		{
-			name: "Big Shoulders Display",
-			cssVariable: "--font-big-shoulders",
+			name: "Unbounded",
+			cssVariable: "--font-unbounded",
 			provider: fontProviders.fontsource(),
-			weights: ["100 900"],
+			weights: ["200 900"],
 			styles: ["normal"],
 			subsets: ["latin"],
-			fallbacks: ["Impact", "Haettenschweiler", "Arial Narrow", "sans-serif"],
+			fallbacks: ["Arial Black", "Verdana", "sans-serif"],
 		},
 		{
 			name: "Hanken Grotesk",
